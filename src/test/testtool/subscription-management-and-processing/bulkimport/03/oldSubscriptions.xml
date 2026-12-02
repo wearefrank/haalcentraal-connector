@@ -1,0 +1,25 @@
+<result>
+   <rowset>
+      <row number="0">
+         <field name="ID">1</field>
+         <field name="APP_ID">LBA</field>
+         <field name="BSN">999990002</field>
+         <field name="PERSOONS_SLEUTEL">200002</field>
+         <field name="AFNEMERS_SLEUTEL">LBA.00000000002</field>
+      </row>
+      <row number="1">
+         <field name="ID">3</field>
+         <field name="APP_ID">LBA</field>
+         <field name="BSN">999990004</field>
+         <field name="PERSOONS_SLEUTEL">200004</field>
+         <field name="AFNEMERS_SLEUTEL">LBA.00000000004</field>
+      </row>
+      <row number="2">
+         <field name="ID">4</field>
+         <field name="APP_ID">DEC_ZKN</field>
+         <field name="BSN">999990005</field>
+         <field name="PERSOONS_SLEUTEL">200005</field>
+         <field name="AFNEMERS_SLEUTEL">KEY00000000000000000000000000005</field>
+      </row>
+   </rowset>
+</result>

@@ -1,0 +1,26 @@
+<root xmlns:xs="http://www.w3.org/2001/XMLSchema">
+   <change>
+      <record>
+         <app_id>DEC_ZKN</app_id>
+         <bsn>999990003</bsn>
+         <sleutel>200003</sleutel>
+         <sleutel_zender>NEWKEY0000000000000000000000003</sleutel_zender>
+      </record>
+   </change>
+   <toBeEnded>
+      <record>
+         <app_id>LBA</app_id>
+         <bsn>999990004</bsn>
+         <sleutel>200004</sleutel>
+         <sleutel_zender>LBA.00000000004</sleutel_zender>
+      </record>
+   </toBeEnded>
+   <toBeAdded>
+      <record>
+         <app_id>LBA</app_id>
+         <bsn>999990001</bsn>
+         <sleutel>200001</sleutel>
+         <sleutel_zender>LBA.00000000001</sleutel_zender>
+      </record>
+   </toBeAdded>
+</root>

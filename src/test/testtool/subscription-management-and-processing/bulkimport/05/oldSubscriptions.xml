@@ -1,0 +1,11 @@
+<result>
+   <rowset>
+      <row number="0">
+         <field name="ID">2</field>
+         <field name="APP_ID">DEC_ZKN</field>
+         <field name="BSN">999990003</field>
+         <field name="PERSOONS_SLEUTEL">100003</field>
+         <field name="AFNEMERS_SLEUTEL">LBA.00000000001</field>
+      </row>
+   </rowset>
+</result>
