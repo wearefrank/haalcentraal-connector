@@ -6,7 +6,7 @@
         <CsvParserPipe name="Csv2Xml" storeResultInSessionKey="incomingSubscriptions"/>
 
         <SenderPipe name="GetOldSubscriptions">
-            <FixedQuerySender name="GetOldSubscriptionsSender" queryType="SELECT" query="SELECT id,app_id,bsn FROM subscripties where eind_datum IS null"/>
+            <FixedQuerySender name="GetOldSubscriptionsSender" queryType="SELECT" query="SELECT id,app_id,bsn,persoons_sleutel,afnemers_sleutel FROM subscripties where eind_datum IS null"/>
         </SenderPipe>
 
         <XsltPipe name="ComputeSubscriptionStates" storeResultInSessionKey="subscriptionStates" styleSheetName="xsl/computeSubscriptionStates.xsl">
@@ -25,13 +25,30 @@
                 <Param name="afnemers_sleutel" xpathExpression="record/sleutel_zender" />
             </FixedQuerySender>
         </ForEachChildElementPipe>
+        
+        <ForEachChildElementPipe name="ForEachSubscriptionToChange" elementXPathExpression="root/change/record" ignoreExceptions="true" preserveInput="true">
+            <FixedQuerySender name="UpdateSubscriptionKeys"
+                            queryType="UPDATE"
+                            query="UPDATE subscripties
+                                    SET persoons_sleutel = ?{persoons_sleutel},
+                                        afnemers_sleutel = ?{afnemers_sleutel}
+                                    WHERE bsn = ?{bsn}
+                                    AND app_id = ?{app_id}
+                                    AND eind_datum IS NULL">
+                <Param name="persoons_sleutel" xpathExpression="record/sleutel"/>
+                <Param name="afnemers_sleutel" xpathExpression="record/sleutel_zender"/>
+                <Param name="bsn" xpathExpression="record/bsn"/>
+                <Param name="app_id" xpathExpression="record/app_id"/>
+            </FixedQuerySender>
+        </ForEachChildElementPipe>
 
-        <ForEachChildElementPipe name="ForEachSubscriptionToEnd" elementXPathExpression="root/toBeEnded/record" ignoreExceptions="true" preserveInput="true">
+        <!-- <ForEachChildElementPipe name="ForEachSubscriptionToEnd" elementXPathExpression="root/toBeEnded/record" ignoreExceptions="true" preserveInput="true">
             <FixedQuerySender name="EndSubscription"
                               query="UPDATE subscripties SET eind_datum = CURRENT_TIMESTAMP WHERE bsn=?{bsn} AND app_id=?{app_id} AND eind_datum IS NULL">
                 <Param name="bsn" xpathExpression="record/bsn"/>
                 <Param name="app_id" xpathExpression="record/app_id"/>
             </FixedQuerySender>
-        </ForEachChildElementPipe>
+        </ForEachChildElementPipe> -->
+        s
     </Pipeline>
 </Adapter>

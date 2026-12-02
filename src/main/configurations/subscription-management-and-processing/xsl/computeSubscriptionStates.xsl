@@ -3,22 +3,24 @@
     <xsl:param name="incomingSubscriptions"/>
 
     <xsl:template match="/">
-        <xsl:variable name="currentSubscriptions"><xsl:copy-of select="."/></xsl:variable>
         <xsl:variable name="currentSubscriptionPairs">
             <xsl:for-each select="result/rowset/row">
                 <pair>
-                    <key><xsl:value-of select="concat(field[2],field[3])"/></key>
+                    <key><xsl:value-of select="concat(field[@name='APP_ID'], '|', field[@name='BSN'])"/></key>
                     <record>
-                        <app_id><xsl:value-of select="field[2]"/></app_id>
-                        <bsn><xsl:value-of select="field[3]"/></bsn>
+                        <app_id><xsl:value-of select="field[@name='APP_ID']"/></app_id>
+                        <bsn><xsl:value-of select="field[@name='BSN']"/></bsn>
+                        <sleutel><xsl:value-of select="field[@name='PERSOONS_SLEUTEL']"/></sleutel>
+                        <sleutel_zender><xsl:value-of select="field[@name='AFNEMERS_SLEUTEL']"/></sleutel_zender>
                     </record>
                 </pair>
             </xsl:for-each>
         </xsl:variable>
+
         <xsl:variable name="incomingSubscriptionPairs">
             <xsl:for-each select="$incomingSubscriptions/csv/record">
                 <pair>
-                    <key><xsl:value-of select="concat(APPLICATIE,INP_BSN,SLEUTEL,SLEUTELZENDER)"/></key>
+                    <key><xsl:value-of select="concat(APPLICATIE, '|', INP_BSN)"/></key>
                     <record>
                         <app_id><xsl:value-of select="APPLICATIE"/></app_id>
                         <bsn><xsl:value-of select="INP_BSN"/></bsn>
@@ -30,16 +32,25 @@
         </xsl:variable>
 
         <root>
-            <toBeEnded>
+            <!-- Exists for app + BSN, but sleutel and/or sleutel_zender differ: carries the incoming (new) values -->
+            <change>
+                <xsl:for-each select="$currentSubscriptionPairs/pair[key = $incomingSubscriptionPairs/pair/key]">
+                    <xsl:variable name="k" select="key"/>
+                    <xsl:variable name="current" select="record"/>
+                    <xsl:variable name="incoming" select="$incomingSubscriptionPairs/pair[key = $k][1]/record"/>
+                    <xsl:if test="$current/sleutel != $incoming/sleutel
+                               or $current/sleutel_zender != $incoming/sleutel_zender">
+                        <xsl:copy-of select="$incoming"/>
+                    </xsl:if>
+                </xsl:for-each>
+            </change>
+            
+            <!-- <toBeEnded>
                 <xsl:copy-of select="$currentSubscriptionPairs/pair[not(key/text() = $incomingSubscriptionPairs/pair/key/text())]/record"/>
-            </toBeEnded>
-<!--            <alreadyExists>-->
-<!--                <xsl:copy-of select="$currentSubscriptionPairs/pair[key/text() = $incomingSubscriptionPairs/pair/key/text()]/record"/>-->
-<!--            </alreadyExists>-->
+            </toBeEnded> -->
+
             <toBeAdded>
-                <xsl:copy-of select="$incomingSubscriptionPairs/pair[not(
-                    key/text() = $currentSubscriptionPairs/pair/key/text()
-                )]/record"/>
+                <xsl:copy-of select="$incomingSubscriptionPairs/pair[not(key = $currentSubscriptionPairs/pair/key)]/record"/>
             </toBeAdded>
         </root>
     </xsl:template>
