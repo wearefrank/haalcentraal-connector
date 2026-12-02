@@ -28,7 +28,7 @@
         
         <ForEachChildElementPipe name="ForEachSubscriptionToChange" elementXPathExpression="root/change/record" ignoreExceptions="true" preserveInput="true">
             <FixedQuerySender name="UpdateSubscriptionKeys"
-                            queryType="UPDATE"
+                            queryType="OTHER"
                             query="UPDATE subscripties
                                     SET persoons_sleutel = ?{persoons_sleutel},
                                         afnemers_sleutel = ?{afnemers_sleutel}
@@ -49,6 +49,5 @@
                 <Param name="app_id" xpathExpression="record/app_id"/>
             </FixedQuerySender>
         </ForEachChildElementPipe> -->
-        s
     </Pipeline>
 </Adapter>
