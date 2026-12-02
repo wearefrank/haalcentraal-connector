@@ -17,7 +17,7 @@
                 </StUF:ontvanger>
                 <StUF:referentienummer><xsl:value-of select="$referentienummer"/></StUF:referentienummer>
                 <StUF:tijdstipBericht>
-                    <xsl:value-of select="format-dateTime(current-dateTime(), '[Y0001][M01][D01][h01][m01][s01]')" />
+                    <xsl:value-of select="format-dateTime(current-dateTime(), '[Y0001][M01][D01][H01][m01][s01]')" />
                 </StUF:tijdstipBericht>
                 <StUF:crossRefnummer><xsl:value-of select="$Stuurgegevens//stuurgegevens/referentienummer"/></StUF:crossRefnummer>
             </StUF:stuurgegevens>
