@@ -47,7 +47,7 @@
 
         <!--This will insert the subscriptions that don't yet exist-->
         <SenderPipe name="InsertNewSubscription">
-            <FixedQuerySender name="InsertNewSubscriptionSender" query="INSERT INTO subscripties (bsn, app_id, begin_datum, persoons_sleutel, afnemers_sleutel) VALUES (?, ?, CURRENT_TIMESTAMP, ?, ?)">
+            <FixedQuerySender name="InsertNewSubscriptionSender" query="INSERT INTO subscripties (bsn, app_id, begin_datum, persoons_sleutel, afnemers_sleutel) VALUES (?, ?, ?, ?)">
                 <Param name="bsn" sessionKey="bsn"/>
                 <Param name="app_id" sessionKey="applicatie"/>
                 <Param name="persoons_sleutel" sessionKey="persoons_sleutel"/>
