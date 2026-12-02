@@ -616,7 +616,7 @@
             </StUF:ontvanger>       
             <!-- <StUF:tijdstipBericht>
                 <xsl:value-of
-                    select="format-dateTime(current-dateTime(), '[Y0001][M01][D01][h01][m01][s01]')" />
+                    select="format-dateTime(current-dateTime(), '[Y0001][M01][D01][H01][m01][s01]')" />
             </StUF:tijdstipBericht> -->
             <StUF:crossRefnummer>
                 <xsl:value-of select="$varReferentienummer" />
