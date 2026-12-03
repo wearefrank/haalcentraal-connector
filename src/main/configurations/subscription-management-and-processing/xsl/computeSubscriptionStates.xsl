@@ -24,9 +24,7 @@
                 <xsl:for-each select="$currentRows">
                     <xsl:variable name="k" select="concat(field[@name='APP_ID'], '|', field[@name='BSN'])"/>
                     <xsl:variable name="incoming" select="key('incomingByKey', $k, $incomingSubscriptions)[1]"/>
-                    <xsl:if test="$incoming
-                                  and (field[@name='PERSOONS_SLEUTEL'] != $incoming/SLEUTEL
-                                       or field[@name='AFNEMERS_SLEUTEL'] != $incoming/SLEUTELZENDER)">
+                    <xsl:if test="$incoming and (field[@name='AFNEMERS_SLEUTEL'] != $incoming/SLEUTELZENDER)">
                         <xsl:for-each select="$incoming">
                             <xsl:call-template name="incomingRecord"/>
                         </xsl:for-each>

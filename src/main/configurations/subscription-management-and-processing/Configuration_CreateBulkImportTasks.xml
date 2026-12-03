@@ -30,12 +30,10 @@
             <FixedQuerySender name="UpdateSubscriptionKeys"
                             queryType="OTHER"
                             query="UPDATE subscripties
-                                    SET persoons_sleutel = ?{persoons_sleutel},
-                                        afnemers_sleutel = ?{afnemers_sleutel}
+                                    SET afnemers_sleutel = ?{afnemers_sleutel}
                                     WHERE bsn = ?{bsn}
                                     AND app_id = ?{app_id}
                                     AND eind_datum IS NULL">
-                <Param name="persoons_sleutel" xpathExpression="record/sleutel"/>
                 <Param name="afnemers_sleutel" xpathExpression="record/sleutel_zender"/>
                 <Param name="bsn" xpathExpression="record/bsn"/>
                 <Param name="app_id" xpathExpression="record/app_id"/>
