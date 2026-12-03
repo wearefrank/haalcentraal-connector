@@ -1,0 +1,12 @@
+<root xmlns:xs="http://www.w3.org/2001/XMLSchema">
+   <change>
+      <record>
+         <app_id>DEC_ZKN</app_id>
+         <bsn>999990003</bsn>
+         <sleutel>200003</sleutel>
+         <sleutel_zender>NEWKEY0000000000000000000000003</sleutel_zender>
+      </record>
+   </change>
+   <toBeEnded/>
+   <toBeAdded/>
+</root>
