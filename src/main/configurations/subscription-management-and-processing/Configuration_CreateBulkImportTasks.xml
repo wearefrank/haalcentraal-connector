@@ -42,12 +42,12 @@
             </FixedQuerySender>
         </ForEachChildElementPipe>
 
-        <!-- <ForEachChildElementPipe name="ForEachSubscriptionToEnd" elementXPathExpression="root/toBeEnded/record" ignoreExceptions="true" preserveInput="true">
+        <ForEachChildElementPipe name="ForEachSubscriptionToEnd" elementXPathExpression="root/toBeEnded/record" ignoreExceptions="true" preserveInput="true">
             <FixedQuerySender name="EndSubscription"
                               query="UPDATE subscripties SET eind_datum = CURRENT_TIMESTAMP WHERE bsn=?{bsn} AND app_id=?{app_id} AND eind_datum IS NULL">
                 <Param name="bsn" xpathExpression="record/bsn"/>
                 <Param name="app_id" xpathExpression="record/app_id"/>
             </FixedQuerySender>
-        </ForEachChildElementPipe> -->
+        </ForEachChildElementPipe>
     </Pipeline>
 </Adapter>
