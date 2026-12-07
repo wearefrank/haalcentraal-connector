@@ -10,6 +10,17 @@ Build configuration from template:
 `npm install`
 `node ./tools/templating/brp-personen-bevragen-client/brp-personen-bevragen-client.js`
 
+## Bulk-import tests
+
+Run `src/test/testtool/ProcessBulkImportTask` in Larva with
+`stub4testtool.configuration=true` and `stub4testtool.xsl=custom4testtool.xsl`.
+These tests invoke the task-processing pipeline directly: they cover synchronization
+for a BSN without subscribers, skipping synchronization when another application
+already follows the BSN, and skipping an existing application subscription.
+The database senders and external BRP response are stubbed. These are pipeline
+tests, not database or asynchronous-listener integration tests; they do not verify
+persisted timestamps or task status transitions.
+
 ## Project Structure
 
 ### Configurations
