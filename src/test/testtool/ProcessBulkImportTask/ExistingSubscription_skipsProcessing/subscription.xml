@@ -1,0 +1,9 @@
+<result>
+    <rowset>
+        <row number="0">
+            <field name="ID">1</field>
+            <field name="APP_ID">LBA</field>
+            <field name="BSN">555555021</field>
+        </row>
+    </rowset>
+</result>

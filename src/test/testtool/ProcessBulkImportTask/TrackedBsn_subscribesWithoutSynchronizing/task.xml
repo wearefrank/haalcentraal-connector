@@ -1,0 +1,11 @@
+<result>
+    <rowset>
+        <row number="0">
+            <field name="TASK_ID">102</field>
+            <field name="BSN">555555021</field>
+            <field name="APPLICATIE">DEC_ZKN</field>
+            <field name="PERSOONS_SLEUTEL">200001</field>
+            <field name="AFNEMERS_SLEUTEL">DEC_ZKN.00000000001</field>
+        </row>
+    </rowset>
+</result>
