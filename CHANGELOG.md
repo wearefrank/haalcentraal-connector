@@ -1,5 +1,17 @@
 [![conventional commits](https://img.shields.io/badge/conventional%20commits-1.0.0-yellow.svg)](https://conventionalcommits.org) [![semantic versioning](https://img.shields.io/badge/semantic%20versioning-2.0.0-green.svg)](https://semver.org)
 
+## [1.25.2](https://github.com/wearefrank/haalcentraal-connector/compare/v1.25.1...v1.25.2) (2026-12-07)
+
+### 🐛 Bug Fixes
+
+* avoid resynchronizing people with active subscribers ([35a01e9](https://github.com/wearefrank/haalcentraal-connector/commit/35a01e9c68fd09ca227cafaf9fdbb3cf03d7058e)), closes [#446](https://github.com/wearefrank/haalcentraal-connector/issues/446)
+* reconcile bulk-import subscriptions per application ([5a2eb97](https://github.com/wearefrank/haalcentraal-connector/commit/5a2eb97f35697024e4f72ad0e6d4dd9a023867a1)), closes [#445](https://github.com/wearefrank/haalcentraal-connector/issues/445)
+* use 24-hour times in outgoing StUF messages ([cbffb0b](https://github.com/wearefrank/haalcentraal-connector/commit/cbffb0bb54a3ca4d24e67c5e6b8d819ba9cca433)), closes [#448](https://github.com/wearefrank/haalcentraal-connector/issues/448)
+
+### ✅ Tests
+
+* cover bulk import task processing ([5c82fb3](https://github.com/wearefrank/haalcentraal-connector/commit/5c82fb37a3b3893ee28b3557f695d430bd4b3762)), closes [#446](https://github.com/wearefrank/haalcentraal-connector/issues/446)
+
 ## [1.25.1](https://github.com/wearefrank/haalcentraal-connector/compare/v1.25.0...v1.25.1) (2026-11-16)
 
 ### 🤖 Build System
