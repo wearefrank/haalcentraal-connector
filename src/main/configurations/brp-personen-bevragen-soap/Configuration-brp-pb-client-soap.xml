@@ -106,6 +106,7 @@
 			          styleSheetName="xsl/BouwVerblijfplaatsRequest.xslt"
 			          getInputFromSessionKey="xmlbody"
 			          storeResultInSessionKey="verblijfplaatsRequests">
+				<Param name="originalMessage" sessionKey="originalMessage" type="DOMDOC" />
 				<Param name="varZenderApplicatie" sessionKey="varZenderApplicatie" />
 				<Param name="fields" sessionKey="fields" type="DOMDOC" />
 				<Param name="hcRequest" sessionKey="hcRequest" type="DOMDOC" />
@@ -117,17 +118,28 @@
 				<Forward name="else" path="StoreBsn" />
 			</IfPipe>
 
-			<!--  Als het opvragen mislukt, geef een fout terug. (Moet nog kijken als dit gedrag gewild is)-->
+			<!--  Als het opvragen mislukt, geef een fout terug -->
 			<ForEachChildElementPipe name="VerblijfplaatsOpvragen"
 			                         elementXPathExpression="/requests/request/root"
 			                         removeXmlDeclarationInResults="true"
 			                         storeResultInSessionKey="verblijfplaatsXml">
-				<IbisLocalSender name="VerblijfplaatsOpvragenSender" javaListener="BrpVerblijfplaatsOpvragen">
+				<IbisLocalSender name="VerblijfplaatsOpvragenSender" javaListener="BrpVerblijfplaatsOpvragen" returnedSessionKeys="Error">
 					<Param name="gemeenteVanInschrijving" sessionKey="gemeenteVanInschrijving" defaultValue="${gemeenteVanInschrijving}" />
 				</IbisLocalSender>
 				<Forward name="success" path="MergeVerblijfplaats" />
-				<Forward name="exception" path="Exception" />
+				<Forward name="exception" path="VerblijfplaatsOpvragen_Exception" />
 			</ForEachChildElementPipe>
+
+			<XsltPipe name="VerblijfplaatsOpvragen_Exception"
+			          getInputFromFixedValue="&lt;dummy/&gt;"
+			          styleSheetName="xsl/BuildError.xsl"
+			          storeResultInSessionKey="Error">
+				<Param name="cause" sessionKey="Error" type="DOMDOC" />
+				<Param name="reason" value="Ophalen van het adres van de gevonden personen (RaadpleegMetBurgerservicenummer) is mislukt" />
+				<Param name="detailsXml" type="DOMDOC" />
+				<Forward name="success" path="Exception" />
+				<Forward name="exception" path="Exception" />
+			</XsltPipe>
 
 			<XsltPipe name="MergeVerblijfplaats"
 			          styleSheetName="xsl/MergeVerblijfplaats.xslt"

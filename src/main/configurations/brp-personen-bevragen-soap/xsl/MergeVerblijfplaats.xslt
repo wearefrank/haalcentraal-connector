@@ -13,7 +13,7 @@
     <xsl:template match="/root/personen">
         <xsl:variable name="bsn" select="normalize-space(burgerservicenummer)"/>
         <xsl:variable name="verblijfplaats" select="if ($bsn != '' and exists($verblijfplaatsResultaat))
-                                                    then (key('persoonOpBsn', $bsn, $verblijfplaatsResultaat)/verblijfplaats[verblijfadres])[1]
+                                                    then (key('persoonOpBsn', $bsn, $verblijfplaatsResultaat)/verblijfplaats)[1]
                                                     else ()"/>
         <xsl:copy>
             <xsl:choose>
