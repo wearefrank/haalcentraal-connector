@@ -1,0 +1,15 @@
+{
+    "type": "ZoekMetPostcodeEnHuisnummer",
+    "fields": [
+        "adressering",
+        "burgerservicenummer",
+        "geboorte",
+        "geslacht",
+        "leeftijd",
+        "naam",
+        "adresseringBinnenland"
+    ],
+    "inclusiefOverledenPersonen": false,
+    "huisnummer": 15,
+    "postcode": "6131AB"
+}

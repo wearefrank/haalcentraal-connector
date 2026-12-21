@@ -1,0 +1,28 @@
+{
+    "type": "RaadpleegMetBurgerservicenummer",
+    "personen": [
+        {
+            "burgerservicenummer": "999994335",
+            "verblijfplaats": {
+                "type": "Adres",
+                "verblijfadres": {
+                    "officieleStraatnaam": "Voorbeeldstraat",
+                    "korteStraatnaam": "Voorbeeldstraat",
+                    "huisnummer": 15,
+                    "huisnummertoevoeging": "II",
+                    "postcode": "6131AB",
+                    "woonplaats": "Sittard"
+                },
+                "functieAdres": {
+                    "code": "W",
+                    "omschrijving": "woonadres"
+                },
+                "datumVan": {
+                    "type": "Datum",
+                    "datum": "2010-01-01",
+                    "langFormaat": "1 januari 2010"
+                }
+            }
+        }
+    ]
+}
