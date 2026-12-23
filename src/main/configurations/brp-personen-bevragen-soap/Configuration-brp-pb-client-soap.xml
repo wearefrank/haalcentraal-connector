@@ -49,7 +49,8 @@
 			</LocalFileSystemPipe>
 
 			<XsltPipe name="mappingStufToJson" getInputFromSessionKey="originalMessage"
-				styleSheetName="xsl/mappingStufToJson.xslt">
+				styleSheetName="xsl/mappingStufToJson.xslt"
+				storeResultInSessionKey="hcRequest">
 				<Param name="varZenderOrganisatie" sessionKey="varZenderOrganisatie" />
 				<Param name="apps_requestwithAdres" pattern="${apps_requestwithAdres}" />
 				<Param name="gemeenteVanInschrijving" sessionKey="gemeenteVanInschrijving" />
@@ -99,7 +100,56 @@
 
 			<JsonPipe name="JsonToXml" storeResultInSessionKey="xmlbody" />
 
-			<PutInSessionPipe name="StoreBsn">
+			<!-- Een zoekvraag (niet op BSN) levert alleen adressering/adresregel1 en 2, waaruit de adresvelden niet betrouwbaar te halen zijn.
+			Haal de verblijfplaats van de gevonden personen daarom op met RaadpleegMetBurgerservicenummer -->
+			<XsltPipe name="BouwVerblijfplaatsRequest"
+			          styleSheetName="xsl/BouwVerblijfplaatsRequest.xslt"
+			          getInputFromSessionKey="xmlbody"
+			          storeResultInSessionKey="verblijfplaatsRequests">
+				<Param name="originalMessage" sessionKey="originalMessage" type="DOMDOC" />
+				<Param name="varZenderApplicatie" sessionKey="varZenderApplicatie" />
+				<Param name="fields" sessionKey="fields" type="DOMDOC" />
+				<Param name="hcRequest" sessionKey="hcRequest" type="DOMDOC" />
+				<Forward name="success" path="VerblijfplaatsOpvragingNodig" />
+			</XsltPipe>
+
+			<IfPipe name="VerblijfplaatsOpvragingNodig" xpathExpression="count(/requests/request) &gt; 0">
+				<Forward name="then" path="VerblijfplaatsOpvragen" />
+				<Forward name="else" path="StoreBsn" />
+			</IfPipe>
+
+			<!--  Als het opvragen mislukt, geef een fout terug -->
+			<ForEachChildElementPipe name="VerblijfplaatsOpvragen"
+			                         elementXPathExpression="/requests/request/root"
+			                         removeXmlDeclarationInResults="true"
+			                         storeResultInSessionKey="verblijfplaatsXml">
+				<IbisLocalSender name="VerblijfplaatsOpvragenSender" javaListener="BrpVerblijfplaatsOpvragen" returnedSessionKeys="Error">
+					<Param name="gemeenteVanInschrijving" sessionKey="gemeenteVanInschrijving" defaultValue="${gemeenteVanInschrijving}" />
+				</IbisLocalSender>
+				<Forward name="success" path="MergeVerblijfplaats" />
+				<Forward name="exception" path="VerblijfplaatsOpvragen_Exception" />
+			</ForEachChildElementPipe>
+
+			<XsltPipe name="VerblijfplaatsOpvragen_Exception"
+			          getInputFromFixedValue="&lt;dummy/&gt;"
+			          styleSheetName="xsl/BuildError.xsl"
+			          storeResultInSessionKey="Error">
+				<Param name="cause" sessionKey="Error" type="DOMDOC" />
+				<Param name="reason" value="Ophalen van het adres van de gevonden personen (RaadpleegMetBurgerservicenummer) is mislukt" />
+				<Param name="detailsXml" type="DOMDOC" />
+				<Forward name="success" path="Exception" />
+				<Forward name="exception" path="Exception" />
+			</XsltPipe>
+
+			<XsltPipe name="MergeVerblijfplaats"
+			          styleSheetName="xsl/MergeVerblijfplaats.xslt"
+			          getInputFromSessionKey="xmlbody"
+			          storeResultInSessionKey="xmlbody">
+				<Param name="verblijfplaatsResultaat" sessionKey="verblijfplaatsXml" type="DOMDOC" />
+				<Forward name="success" path="StoreBsn" />
+			</XsltPipe>
+
+			<PutInSessionPipe name="StoreBsn" getInputFromSessionKey="xmlbody">
 				<Param name="bsn" xpathExpression="(//burgerservicenummer)[1]/text()" />
 			</PutInSessionPipe>
 
@@ -165,6 +215,40 @@
 				<Forward name="success" path="Exit" />
 			</XsltPipe>
 
+		</Pipeline>
+	</Adapter>
+
+	<Adapter name="BrpVerblijfplaatsOpvragen"
+		description="Verblijfplaats van gevonden personen ophalen na een zoekvraag">
+
+		<Receiver name="BrpVerblijfplaatsOpvragenReceiver">
+			<JavaListener name="BrpVerblijfplaatsOpvragen" />
+		</Receiver>
+
+		<Pipeline>
+			<Exits>
+				<Exit name="Exit" state="SUCCESS" />
+				<Exit name="Exception" state="ERROR" />
+			</Exits>
+
+			<Json2XmlValidatorPipe name="CheckVerblijfplaatsRequest"
+			                       root="root"
+			                       outputFormat="JSON"
+			                       schema="xsd/CheckHCInput.xsd"
+			                       throwException="true">
+				<Forward name="success" path="BRPVerblijfplaatsOpvragen" />
+			</Json2XmlValidatorPipe>
+
+			<SenderPipe name="BRPVerblijfplaatsOpvragen">
+				<IbisLocalSender name="BRPVerblijfplaatsOpvragenSender" javaListener="BrpPbOutwayListener" />
+				<Param name="gemeenteVanInschrijving" sessionKey="gemeenteVanInschrijving" defaultValue="${gemeenteVanInschrijving}" />
+				<Forward name="success" path="VerblijfplaatsNaarXml" />
+				<Forward name="exception" path="Exception" />
+			</SenderPipe>
+
+			<JsonPipe name="VerblijfplaatsNaarXml">
+				<Forward name="success" path="Exit" />
+			</JsonPipe>
 		</Pipeline>
 	</Adapter>
 </Module>

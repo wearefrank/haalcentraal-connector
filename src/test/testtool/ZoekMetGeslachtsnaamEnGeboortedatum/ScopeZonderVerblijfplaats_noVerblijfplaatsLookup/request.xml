@@ -1,0 +1,42 @@
+<soapenv:Envelope xmlns:ns="http://www.egem.nl/StUF/sector/bg/0310"
+    xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
+    xmlns:StUF="http://www.egem.nl/StUF/StUF0301">
+    <soapenv:Header />
+    <soapenv:Body>
+        <BG:npsLv01 xmlns:BG="http://www.egem.nl/StUF/sector/bg/0310"
+            xmlns:StUF="http://www.egem.nl/StUF/StUF0301"
+            xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+            <BG:stuurgegevens>
+                <StUF:berichtcode>Lv01</StUF:berichtcode>
+                <StUF:zender>
+                    <StUF:organisatie>0518</StUF:organisatie>
+                    <StUF:applicatie>DEC_ZKN</StUF:applicatie>
+                    <StUF:gebruiker>SH2102</StUF:gebruiker>
+                </StUF:zender>
+                <StUF:ontvanger>
+                    <StUF:organisatie>NEDGR</StUF:organisatie>
+                    <StUF:applicatie>NEDMAG_VnA</StUF:applicatie>
+                </StUF:ontvanger>
+                <StUF:referentienummer>60c50a8f-d08c-483c-be67-2ab1a6bb9224</StUF:referentienummer>
+                <StUF:tijdstipBericht>20241015062256607</StUF:tijdstipBericht>
+                <StUF:entiteittype>NPS</StUF:entiteittype>
+            </BG:stuurgegevens>
+            <BG:parameters>
+                <StUF:sortering>1</StUF:sortering>
+                <StUF:indicatorVervolgvraag>false</StUF:indicatorVervolgvraag>
+                <StUF:maximumAantal>50</StUF:maximumAantal>
+                <StUF:indicatorAantal>true</StUF:indicatorAantal>
+            </BG:parameters>
+            <BG:gelijk StUF:entiteittype="NPS">
+                <BG:geslachtsnaam StUF:exact="false">Rafi</BG:geslachtsnaam>
+                <BG:geboortedatum>19490228</BG:geboortedatum>
+            </BG:gelijk>
+            <BG:scope>
+                <BG:object StUF:entiteittype="NPS" StUF:sleutelGegevensbeheer=""
+                    StUF:sleutelVerzendend="">
+                    <BG:geslachtsnaam xsi:nil="true" />
+                </BG:object>
+            </BG:scope>
+        </BG:npsLv01>
+    </soapenv:Body>
+</soapenv:Envelope>
