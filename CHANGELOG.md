@@ -1,5 +1,11 @@
 [![conventional commits](https://img.shields.io/badge/conventional%20commits-1.0.0-yellow.svg)](https://conventionalcommits.org) [![semantic versioning](https://img.shields.io/badge/semantic%20versioning-2.0.0-green.svg)](https://semver.org)
 
+## [1.25.3](https://github.com/wearefrank/haalcentraal-connector/compare/v1.25.2...v1.25.3) (2026-12-23)
+
+### 🐛 Bug Fixes
+
+* update huisletter handling to only use adresregel1 when verblijfadres is absent ([#459](https://github.com/wearefrank/haalcentraal-connector/issues/459)) ([bcc1930](https://github.com/wearefrank/haalcentraal-connector/commit/bcc1930682f6cafac376c28125e5c505f3ee21a8))
+
 ## [1.25.2](https://github.com/wearefrank/haalcentraal-connector/compare/v1.25.1...v1.25.2) (2026-12-07)
 
 ### 🐛 Bug Fixes
