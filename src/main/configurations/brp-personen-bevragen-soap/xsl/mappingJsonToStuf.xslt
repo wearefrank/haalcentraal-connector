@@ -294,7 +294,7 @@
                                                         <xsl:when test="string(verblijfplaats/verblijfadres/huisletter)">
                                                             <xsl:copy-of select="verblijfplaats/verblijfadres/huisletter"/>
                                                         </xsl:when>
-                                                        <xsl:when test="string(adressering/adresregel1)">
+                                                        <xsl:when test="not(verblijfplaats/verblijfadres) and string(adressering/adresregel1)">
                                                             <xsl:analyze-string select="normalize-space(adressering/adresregel1)" regex=".*\s+\d+\s+([a-zA-Z0-9-]+)">
                                                                 <xsl:matching-substring>
                                                                     <dummy>
