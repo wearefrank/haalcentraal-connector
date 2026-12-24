@@ -1,5 +1,11 @@
 [![conventional commits](https://img.shields.io/badge/conventional%20commits-1.0.0-yellow.svg)](https://conventionalcommits.org) [![semantic versioning](https://img.shields.io/badge/semantic%20versioning-2.0.0-green.svg)](https://semver.org)
 
+## [1.25.4](https://github.com/wearefrank/haalcentraal-connector/compare/v1.25.3...v1.25.4) (2026-12-24)
+
+### 🐛 Bug Fixes
+
+* enhance address filtering logic for empty huisletter and huisnummertoevoeging ([#461](https://github.com/wearefrank/haalcentraal-connector/issues/461)) ([a4537aa](https://github.com/wearefrank/haalcentraal-connector/commit/a4537aaa3b7a2c780514b6e63a97a4c2052c50f5))
+
 ## [1.25.3](https://github.com/wearefrank/haalcentraal-connector/compare/v1.25.2...v1.25.3) (2026-12-23)
 
 ### 🐛 Bug Fixes
