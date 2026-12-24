@@ -108,7 +108,7 @@
                 (normalize-space(($s//*[local-name()='aoa.huisnummer'])[1]) = $fixHuisnummer
              and normalize-space(($s//*[local-name()='aoa.huisletter'])[1]) = normalize-space($fixLetterEl)
              and normalize-space(($s//*[local-name()='aoa.huisnummertoevoeging'])[1]) = normalize-space($fixToevEl))"/>
-    <xsl:variable name="fixActief" select="$fixHuisnummer != '' and exists($fixLetterEl) and exists($fixToevEl) and $fixGelijkeGrenzen"/>
+    <xsl:variable name="fixActief" select="$fixHuisnummer != '' and exists($fixLetterEl) and exists($fixToevEl) and $fixGelijkeGrenzen and (normalize-space($fixLetterEl) = '' or normalize-space($fixToevEl) = '')"/>
     <xsl:variable name="fixLetter" select="normalize-space($fixLetterEl)"/>
     <xsl:variable name="fixToev" select="normalize-space($fixToevEl)"/>
     <xsl:variable name="fixSuffix" select="
@@ -116,7 +116,7 @@
               else if ($fixToev = '') then concat(' ', $fixLetter)
               else if ($fixLetter = '') then (if (matches($fixToev, '^[0-9]')) then concat('-', $fixToev) else concat(' ', $fixToev))
               else concat(' ', $fixLetter, $fixToev)"/>
-    <xsl:variable name="fixEinde" select="lower-case(concat(' ', $fixHuisnummer, $fixSuffix))"/>
+    <xsl:variable name="fixEinde" select="lower-case(concat(' ', if ($fixHuisnummer castable as xsd:integer) then string(xsd:integer($fixHuisnummer)) else $fixHuisnummer, $fixSuffix))"/>
     <xsl:variable name="fixPersonen" select="if (not($fixActief)) then /root/personen
                 else /root/personen[not(normalize-space(adressering/adresregel1))
                                     or ends-with(lower-case(normalize-space(adressering/adresregel1)), $fixEinde)]"/>
