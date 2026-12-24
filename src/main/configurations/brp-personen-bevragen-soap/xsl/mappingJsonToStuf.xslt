@@ -88,7 +88,39 @@
     <xsl:param name="varZenderApplicatie" />
     <xsl:param name="varReferentienummer" />
     <xsl:param name="indicatorVervolgvraag" />
-    <xsl:param name="aantalVoorkomens"><xsl:value-of select="count(/root/personen)"/></xsl:param>
+    <!-- Zoekvraag op adres waarbij huisletter EN huisnummertoevoeging zijn opgegeven (met een waarde of expliciet leeg via xsi:nil / StUF:noValue="geenWaarde").
+         De BRP API kent geen filter op "leeg" en levert bij zoeken alleen adressering (adresregel1), geen gestructureerd adres.
+         Daarom filteren we op het einde van adresregel1 volgens de RvIG-afleidingsregels:
+           15        -> geen letter/toevoeging
+           15 c      -> huisletter c
+           15 III    -> toevoeging III (begint met letter)
+           15-2      -> toevoeging 2 (begint met cijfer)
+           15 LToe   -> huisletter L + toevoeging Toe
+         Zonder adresregel1 blijft een persoon staan (geen informatie = niet filteren). -->
+    <xsl:variable name="fixSelectie" select="if (exists($originalMessage//BG:gelijk)) then ($originalMessage//BG:gelijk)[1]
+                                                  else ($originalMessage//BG:vanaf)[1] | ($originalMessage//BG:totEnMet)[1]"/>
+    <xsl:variable name="fixSel" select="$fixSelectie[1]"/>
+    <xsl:variable name="fixHuisnummer" select="normalize-space(($fixSel//*[local-name()='aoa.huisnummer'])[1])"/>
+    <xsl:variable name="fixLetterEl" select="($fixSel//*[local-name()='aoa.huisletter'])[1]"/>
+    <xsl:variable name="fixToevEl" select="($fixSel//*[local-name()='aoa.huisnummertoevoeging'])[1]"/>
+    <!-- bij vanaf/totEnMet alleen filteren als beide grenzen hetzelfde adres aanduiden -->
+    <xsl:variable name="fixGelijkeGrenzen" select="every $s in $fixSelectie satisfies
+                (normalize-space(($s//*[local-name()='aoa.huisnummer'])[1]) = $fixHuisnummer
+             and normalize-space(($s//*[local-name()='aoa.huisletter'])[1]) = normalize-space($fixLetterEl)
+             and normalize-space(($s//*[local-name()='aoa.huisnummertoevoeging'])[1]) = normalize-space($fixToevEl))"/>
+    <xsl:variable name="fixActief" select="$fixHuisnummer != '' and exists($fixLetterEl) and exists($fixToevEl) and $fixGelijkeGrenzen and (normalize-space($fixLetterEl) = '' or normalize-space($fixToevEl) = '')"/>
+    <xsl:variable name="fixLetter" select="normalize-space($fixLetterEl)"/>
+    <xsl:variable name="fixToev" select="normalize-space($fixToevEl)"/>
+    <xsl:variable name="fixSuffix" select="
+              if ($fixLetter = '' and $fixToev = '') then ''
+              else if ($fixToev = '') then concat(' ', $fixLetter)
+              else if ($fixLetter = '') then (if (matches($fixToev, '^[0-9]')) then concat('-', $fixToev) else concat(' ', $fixToev))
+              else concat(' ', $fixLetter, $fixToev)"/>
+    <xsl:variable name="fixEinde" select="lower-case(concat(' ', if ($fixHuisnummer castable as xsd:integer) then string(xsd:integer($fixHuisnummer)) else $fixHuisnummer, $fixSuffix))"/>
+    <xsl:variable name="fixPersonen" select="if (not($fixActief)) then /root/personen
+                else /root/personen[not(normalize-space(adressering/adresregel1))
+                                    or ends-with(lower-case(normalize-space(adressering/adresregel1)), $fixEinde)]"/>
+    <xsl:param name="aantalVoorkomens"><xsl:value-of select="count($fixPersonen)"/></xsl:param>
     <xsl:param name="originalMessage" as='node()?'/>
     <xsl:param name="sleutelVerzendend"/>
     <xsl:variable name="geenWaarde">geenWaarde</xsl:variable>
@@ -106,7 +138,7 @@
      
     <xsl:template match="/">
         <xsl:apply-templates select="$originalMessage//BG:npsLv01">
-            <xsl:with-param name="personen" select="root/personen"/>
+            <xsl:with-param name="personen" select="$fixPersonen"/>
         </xsl:apply-templates>
     </xsl:template>
     
