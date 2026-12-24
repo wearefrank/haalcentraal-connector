@@ -1,0 +1,71 @@
+{
+    "type": "RaadpleegMetBurgerservicenummer",
+    "personen": [
+        {
+            "burgerservicenummer": "999994335",
+            "verblijfplaats": {
+                "type": "Adres",
+                "verblijfadres": {
+                    "officieleStraatnaam": "Jonkheer van Riemsdijklaan",
+                    "korteStraatnaam": "Jonkheer van Riemsdijkln",
+                    "huisnummer": 88,
+                    "postcode": "2497BV",
+                    "woonplaats": "'s-Gravenhage"
+                },
+                "functieAdres": {
+                    "code": "W",
+                    "omschrijving": "woonadres"
+                },
+                "datumVan": {
+                    "type": "Datum",
+                    "datum": "2010-01-01",
+                    "langFormaat": "1 januari 2010"
+                }
+            }
+        },
+        {
+            "burgerservicenummer": "999994736",
+            "verblijfplaats": {
+                "type": "Adres",
+                "verblijfadres": {
+                    "officieleStraatnaam": "Jonkheer van Riemsdijklaan",
+                    "korteStraatnaam": "Jonkheer van Riemsdijkln",
+                    "huisnummer": 88,
+                    "postcode": "2497BV",
+                    "woonplaats": "'s-Gravenhage"
+                },
+                "functieAdres": {
+                    "code": "W",
+                    "omschrijving": "woonadres"
+                },
+                "datumVan": {
+                    "type": "Datum",
+                    "datum": "2010-01-01",
+                    "langFormaat": "1 januari 2010"
+                }
+            }
+        },
+        {
+            "burgerservicenummer": "999994293",
+            "verblijfplaats": {
+                "type": "Adres",
+                "verblijfadres": {
+                    "officieleStraatnaam": "Jonkheer van Riemsdijklaan",
+                    "korteStraatnaam": "Jonkheer van Riemsdijkln",
+                    "huisnummer": 88,
+                    "postcode": "2497BV",
+                    "woonplaats": "'s-Gravenhage"
+                },
+                "functieAdres": {
+                    "code": "W",
+                    "omschrijving": "woonadres"
+                },
+                "datumVan": {
+                    "type": "Datum",
+                    "datum": "2010-01-01",
+                    "langFormaat": "1 januari 2010"
+                }
+            }
+        }
+    ]
+}

@@ -39,7 +39,7 @@
 			<BG:overlijdensdatum StUF:noValue="geenWaarde" xsi:nil="true"/>
 			<BG:verblijfsadres>
 				<BG:aoa.identificatie xsi:nil="true" StUF:noValue="nietGeautoriseerd"/>
-				<BG:wpl.woonplaatsNaam> AMSTERDAM</BG:wpl.woonplaatsNaam>
+				<BG:wpl.woonplaatsNaam>Amsterdam</BG:wpl.woonplaatsNaam>
 				<BG:aoa.woonplaatsWaarinGelegen>
 					<BG:wpl.identificatie xsi:nil="true" StUF:noValue="nietGeautoriseerd"/>
 					<BG:wpl.woonplaatsNaam xsi:nil="true" StUF:noValue="nietGeautoriseerd"/>
@@ -47,13 +47,13 @@
 				<BG:gor.identificatie xsi:nil="true" StUF:noValue="nietGeautoriseerd"/>
 				<BG:opr.identificatie xsi:nil="true" StUF:noValue="nietGeautoriseerd"/>
 				<BG:gor.openbareRuimteNaam>Polderweg</BG:gor.openbareRuimteNaam>
-				<BG:gor.straatnaam StUF:noValue="geenWaarde" xsi:nil="true"/>
-				<BG:aoa.postcode>1093 KP</BG:aoa.postcode>
+				<BG:gor.straatnaam>Polderweg</BG:gor.straatnaam>
+				<BG:aoa.postcode>1093KP</BG:aoa.postcode>
 				<BG:aoa.huisnummer>92</BG:aoa.huisnummer>
 				<BG:aoa.huisletter StUF:noValue="geenWaarde" xsi:nil="true"/>
 				<BG:aoa.huisnummertoevoeging StUF:noValue="geenWaarde" xsi:nil="true"/>
 				<BG:inp.locatiebeschrijving StUF:noValue="geenWaarde" xsi:nil="true"/>
-				<BG:begindatumVerblijf StUF:noValue="geenWaarde" xsi:nil="true"/>
+				<BG:begindatumVerblijf>20100101</BG:begindatumVerblijf>
 			</BG:verblijfsadres>
 			<BG:sub.correspondentieAdres/>
 			<BG:sub.telefoonnummer xsi:nil="true" StUF:noValue="nietGeautoriseerd"/>

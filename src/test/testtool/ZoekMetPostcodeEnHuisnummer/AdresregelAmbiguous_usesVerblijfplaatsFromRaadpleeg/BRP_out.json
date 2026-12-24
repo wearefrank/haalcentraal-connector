@@ -1,0 +1,30 @@
+{
+    "type": "ZoekMetPostcodeEnHuisnummer",
+    "personen": [
+        {
+            "burgerservicenummer": "999994335",
+            "geboorte": {
+                "datum": {
+                    "type": "Datum",
+                    "datum": "1980-05-26",
+                    "langFormaat": "26 mei 1980"
+                }
+            },
+            "geslacht": {
+                "code": "M",
+                "omschrijving": "man"
+            },
+            "leeftijd": 44,
+            "naam": {
+                "voornamen": "Pepijn Floris",
+                "geslachtsnaam": "Holthuizen",
+                "voorletters": "P.F.",
+                "volledigeNaam": "Pepijn Floris Holthuizen"
+            },
+            "adressering": {
+                "adresregel1": "Voorbeeldstraat 15 II",
+                "adresregel2": "6131 AB  SITTARD"
+            }
+        }
+    ]
+}

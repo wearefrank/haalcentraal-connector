@@ -1,0 +1,25 @@
+{
+    "type": "RaadpleegMetBurgerservicenummer",
+    "personen": [
+        {
+            "burgerservicenummer": "999990317",
+            "verblijfplaats": {
+                "type": "VerblijfplaatsBuitenland",
+                "verblijfadres": {
+                    "regel1": "Rue du pomme 25",
+                    "regel2": "Bruxelles",
+                    "regel3": "postcode 1000",
+                    "land": {
+                        "code": "5010",
+                        "omschrijving": "België"
+                    }
+                },
+                "datumVan": {
+                    "type": "Datum",
+                    "datum": "2015-03-01",
+                    "langFormaat": "1 maart 2015"
+                }
+            }
+        }
+    ]
+}

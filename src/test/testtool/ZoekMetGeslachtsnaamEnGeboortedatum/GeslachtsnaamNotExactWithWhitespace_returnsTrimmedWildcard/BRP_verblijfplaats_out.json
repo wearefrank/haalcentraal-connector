@@ -1,0 +1,27 @@
+{
+    "type": "RaadpleegMetBurgerservicenummer",
+    "personen": [
+        {
+            "burgerservicenummer": "999992703",
+            "verblijfplaats": {
+                "type": "Adres",
+                "verblijfadres": {
+                    "officieleStraatnaam": "Ivoorhorst",
+                    "korteStraatnaam": "Ivoorhorst",
+                    "huisnummer": 155,
+                    "postcode": "2592TH",
+                    "woonplaats": "'s-Gravenhage"
+                },
+                "functieAdres": {
+                    "code": "W",
+                    "omschrijving": "woonadres"
+                },
+                "datumVan": {
+                    "type": "Datum",
+                    "datum": "2010-01-01",
+                    "langFormaat": "1 januari 2010"
+                }
+            }
+        }
+    ]
+}
