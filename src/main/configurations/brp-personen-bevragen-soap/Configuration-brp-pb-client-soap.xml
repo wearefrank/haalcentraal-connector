@@ -115,7 +115,7 @@
 
 			<IfPipe name="VerblijfplaatsOpvragingNodig" xpathExpression="count(/requests/request) &gt; 0">
 				<Forward name="then" path="VerblijfplaatsOpvragen" />
-				<Forward name="else" path="StoreBsn" />
+				<Forward name="else" path="FilterOpHuisletterEnToevoeging" />
 			</IfPipe>
 
 			<!--  Als het opvragen mislukt, geef een fout terug -->
@@ -146,18 +146,47 @@
 			          getInputFromSessionKey="xmlbody"
 			          storeResultInSessionKey="xmlbody">
 				<Param name="verblijfplaatsResultaat" sessionKey="verblijfplaatsXml" type="DOMDOC" />
-				<Forward name="success" path="StoreBsn" />
+				<Forward name="success" path="FilterOpHuisletterEnToevoeging" />
 			</XsltPipe>
 
-			<PutInSessionPipe name="StoreBsn" getInputFromSessionKey="xmlbody">
-				<Param name="bsn" xpathExpression="(//burgerservicenummer)[1]/text()" />
-			</PutInSessionPipe>
+			<!-- Zoekvraag op adres met lege huisletter/toevoeging: alleen de bewoners van precies dat adres overhouden -->
+			<XsltPipe name="FilterOpHuisletterEnToevoeging"
+			          styleSheetName="xsl/FilterOpHuisletterEnToevoeging.xslt"
+			          getInputFromSessionKey="xmlbody"
+			          storeResultInSessionKey="xmlbody">
+				<Param name="originalMessage" sessionKey="originalMessage" type="DOMDOC" />
+				<Forward name="success" path="BouwPersoonssleutelRequest" />
+			</XsltPipe>
 
-			<SenderPipe name="GetPersoonssleutelSender" storeResultInSessionKey="persoonssleutel" getInputFromSessionKey="bsn">
-				<IbisLocalSender name="GetPersoonssleutelSenderClient" javaListener="GetPersoonssleutel" />
-				<Forward name="success" path="GetPartnerIfNeededAndAllowed" />
+			<XsltPipe name="BouwPersoonssleutelRequest"
+			          styleSheetName="xsl/BouwPersoonssleutelRequest.xslt"
+			          getInputFromSessionKey="xmlbody"
+			          storeResultInSessionKey="persoonssleutelBsns">
+				<Forward name="success" path="PersoonssleutelsOpvragingNodig" />
+			</XsltPipe>
+
+			<IfPipe name="PersoonssleutelsOpvragingNodig" xpathExpression="count(/bsns/bsn) &gt; 0">
+				<Forward name="then" path="PersoonssleutelsOpvragen" />
+				<Forward name="else" path="GetPartnerIfNeededAndAllowed" />
+			</IfPipe>
+
+			<ForEachChildElementPipe name="PersoonssleutelsOpvragen"
+			                         elementXPathExpression="/bsns/bsn"
+			                         xpathExpression="/bsn"
+			                         removeXmlDeclarationInResults="true"
+			                         storeResultInSessionKey="persoonssleutelResultaten">
+				<IbisLocalSender name="PersoonssleutelsOpvragenSender" javaListener="GetPersoonssleutel" />
+				<Forward name="success" path="KoppelPersoonssleutels" />
 				<Forward name="exception" path="Exception" />
-			</SenderPipe>
+			</ForEachChildElementPipe>
+
+			<XsltPipe name="KoppelPersoonssleutels"
+			          styleSheetName="xsl/KoppelPersoonssleutels.xslt"
+			          getInputFromSessionKey="persoonssleutelBsns"
+			          storeResultInSessionKey="persoonssleutels">
+				<Param name="persoonssleutelResultaten" sessionKey="persoonssleutelResultaten" type="DOMDOC" />
+				<Forward name="success" path="GetPartnerIfNeededAndAllowed" />
+			</XsltPipe>
 
 			<!-- BSN's van de ontbonden partners waarvan de overlijdensdatum nodig is (burgerlijkeStaat: laatste, redenOntbinding: allemaal) -->
 			<XsltPipe name="GetPartnerIfNeededAndAllowed"
@@ -210,7 +239,7 @@
 				<Param name="varReferentienummer" sessionKey="varReferentienummer" />
 				<Param name="indicatorVervolgvraag" sessionKey="indicatorVervolgvraag" />
 				<Param name="originalMessage" sessionKey="originalMessage" type="DOMDOC" />
-				<Param name="sleutelVerzendend" sessionKey="persoonssleutel" />
+				<Param name="persoonssleutels" sessionKey="persoonssleutels" type="DOMDOC" defaultValue="&lt;persoonssleutels/&gt;" />
 				<Param name="partnerResultaat" sessionKey="partnerXml" type="DOMDOC" defaultValue="&lt;root/&gt;" />
 				<Forward name="success" path="Exit" />
 			</XsltPipe>

@@ -33,11 +33,11 @@
 				hashEncoding="Hex" 
 				getInputFromSessionKey="originalMessage"/>
 
-			<!-- Store the created key in the database -->
+			<!-- Store the created key in the database. (On bsn conflict do nothing as, two requests can create a key for the same BSN at the same time) -->
 			<SenderPipe name="StoreKeyInDatabase" preserveInput="true">
 				<FixedQuerySender
 					name="CreatePersoonssleutel"
-					query="INSERT INTO persoonssleutels (bsn, sleutel) VALUES (?, ?)">
+					query="INSERT INTO persoonssleutels (bsn, sleutel) VALUES (?, ?) ON CONFLICT (bsn) DO NOTHING">
 					<Param name="burgerservicenummer" sessionKey="originalMessage" />
 					<Param name="persoonssleutel" sessionKey="persoonssleutel" />
 				</FixedQuerySender>

@@ -2,13 +2,14 @@
     "type": "RaadpleegMetBurgerservicenummer",
     "personen": [
         {
-            "burgerservicenummer": "999994335",
+            "burgerservicenummer": "999994736",
             "verblijfplaats": {
                 "type": "Adres",
                 "verblijfadres": {
                     "officieleStraatnaam": "Jonkheer van Riemsdijklaan",
                     "korteStraatnaam": "Jonkheer van Riemsdijkln",
                     "huisnummer": 88,
+                    "huisletter": "A",
                     "postcode": "2497BV",
                     "woonplaats": "'s-Gravenhage"
                 },
@@ -24,7 +25,7 @@
             }
         },
         {
-            "burgerservicenummer": "999994736",
+            "burgerservicenummer": "999994335",
             "verblijfplaats": {
                 "type": "Adres",
                 "verblijfadres": {
@@ -53,6 +54,7 @@
                     "officieleStraatnaam": "Jonkheer van Riemsdijklaan",
                     "korteStraatnaam": "Jonkheer van Riemsdijkln",
                     "huisnummer": 88,
+                    "huisnummertoevoeging": "2",
                     "postcode": "2497BV",
                     "woonplaats": "'s-Gravenhage"
                 },
