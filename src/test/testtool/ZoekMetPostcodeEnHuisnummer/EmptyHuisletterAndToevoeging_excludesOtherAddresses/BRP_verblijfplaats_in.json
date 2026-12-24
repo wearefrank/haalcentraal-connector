@@ -1,0 +1,12 @@
+{
+    "type": "RaadpleegMetBurgerservicenummer",
+    "fields": [
+        "burgerservicenummer",
+        "verblijfplaats"
+    ],
+    "burgerservicenummer": [
+        "999994335",
+        "999994736",
+        "999994293"
+    ]
+}

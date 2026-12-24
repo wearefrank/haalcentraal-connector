@@ -39,21 +39,21 @@
 			<BG:overlijdensdatum StUF:noValue="geenWaarde" xsi:nil="true"/>
 			<BG:verblijfsadres>
 				<BG:aoa.identificatie StUF:noValue="geenWaarde" xsi:nil="true"/>
-				<BG:wpl.woonplaatsNaam>'S-GRAVENHAGE</BG:wpl.woonplaatsNaam>
+				<BG:wpl.woonplaatsNaam>'s-Gravenhage</BG:wpl.woonplaatsNaam>
 				<BG:aoa.woonplaatsWaarinGelegen>
 					<BG:wpl.identificatie StUF:noValue="geenWaarde" xsi:nil="true"/>
 					<BG:wpl.woonplaatsNaam StUF:noValue="geenWaarde" xsi:nil="true"/>
 				</BG:aoa.woonplaatsWaarinGelegen>
 				<BG:gor.identificatie StUF:noValue="geenWaarde" xsi:nil="true"/>
 				<BG:opr.identificatie StUF:noValue="geenWaarde" xsi:nil="true"/>
-				<BG:gor.openbareRuimteNaam>Jonkheer van Riemsdijkln</BG:gor.openbareRuimteNaam>
-				<BG:gor.straatnaam StUF:noValue="geenWaarde" xsi:nil="true"/>
-				<BG:aoa.postcode>2497 BV</BG:aoa.postcode>
+				<BG:gor.openbareRuimteNaam>Jonkheer van Riemsdijklaan</BG:gor.openbareRuimteNaam>
+				<BG:gor.straatnaam>Jonkheer van Riemsdijkln</BG:gor.straatnaam>
+				<BG:aoa.postcode>2497BV</BG:aoa.postcode>
 				<BG:aoa.huisnummer>88</BG:aoa.huisnummer>
 				<BG:aoa.huisletter StUF:noValue="geenWaarde" xsi:nil="true"/>
 				<BG:aoa.huisnummertoevoeging StUF:noValue="geenWaarde" xsi:nil="true"/>
 				<BG:inp.locatiebeschrijving xsi:nil="true" StUF:noValue="nietGeautoriseerd"/>
-				<BG:begindatumVerblijf StUF:noValue="geenWaarde" xsi:nil="true"/>
+				<BG:begindatumVerblijf>20100101</BG:begindatumVerblijf>
 			</BG:verblijfsadres>
 			<BG:sub.correspondentieAdres/>
 			<BG:sub.telefoonnummer xsi:nil="true" StUF:noValue="nietGeautoriseerd"/>
