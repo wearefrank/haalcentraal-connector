@@ -42,9 +42,8 @@
           else if ($selToev = '') then concat(' ', $selLetter)
           else if ($selLetter = '') then (if (matches($selToev, '^[0-9]')) then concat('-', $selToev) else concat(' ', $selToev))
           else concat(' ', $selLetter, $selToev)"/>
-    <xsl:variable name="eindeAdresregel1" select="concat(' ',
-          if ($selHuisnummer castable as xsd:integer) then string(xsd:integer($selHuisnummer)) else lower-case($selHuisnummer),
-          $selSuffix)"/>
+    <xsl:variable name="selHuisnummerGenormaliseerd" select="if ($selHuisnummer castable as xsd:integer) then string(xsd:integer($selHuisnummer)) else lower-case($selHuisnummer)"/>
+    <xsl:variable name="eindeAdresregel1" select="concat(' ', $selHuisnummerGenormaliseerd, $selSuffix)"/>
 
     <xsl:template match="@*|node()">
         <xsl:copy>
@@ -54,10 +53,12 @@
 
     <xsl:template match="/root/personen">
         <xsl:variable name="adres" select="verblijfplaats/verblijfadres"/>
+        <xsl:variable name="huisnummer" select="normalize-space($adres/huisnummer)"/>
         <xsl:variable name="past" as="xsd:boolean" select="
               if (not($filterActief)) then true()
-              else if (exists($adres))
-              then lower-case(normalize-space($adres/huisletter)) = $selLetter
+              else if ($huisnummer != '')
+              then (if ($huisnummer castable as xsd:integer) then string(xsd:integer($huisnummer)) else lower-case($huisnummer)) = $selHuisnummerGenormaliseerd
+                   and lower-case(normalize-space($adres/huisletter)) = $selLetter
                    and lower-case(normalize-space($adres/huisnummertoevoeging)) = $selToev
               else if (normalize-space(adressering/adresregel1))
               then ends-with(lower-case(normalize-space(adressering/adresregel1)), $eindeAdresregel1)

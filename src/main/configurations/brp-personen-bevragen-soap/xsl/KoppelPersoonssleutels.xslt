@@ -8,7 +8,7 @@
             <xsl:for-each select="bsns/bsn">
                 <xsl:variable name="positie" select="position()"/>
                 <persoonssleutel bsn="{normalize-space(.)}">
-                    <xsl:value-of select="normalize-space($resultaten[$positie])"/>
+                    <xsl:value-of select="replace(string($resultaten[$positie]), '^\n|\n$', '')"/>
                 </persoonssleutel>
             </xsl:for-each>
         </persoonssleutels>
