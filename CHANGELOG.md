@@ -1,5 +1,11 @@
 [![conventional commits](https://img.shields.io/badge/conventional%20commits-1.0.0-yellow.svg)](https://conventionalcommits.org) [![semantic versioning](https://img.shields.io/badge/semantic%20versioning-2.0.0-green.svg)](https://semver.org)
 
+## [1.26.0](https://github.com/wearefrank/haalcentraal-connector/compare/v1.25.4...v1.26.0) (2026-12-24)
+
+### 🍕 Features
+
+* refactored brp-pb-client-soap logic to first filter based on address and then create/get persoonssleutel per BSN ([#462](https://github.com/wearefrank/haalcentraal-connector/issues/462)) ([ba7e80d](https://github.com/wearefrank/haalcentraal-connector/commit/ba7e80d6d5469733cdc40319c1145238287653da))
+
 ## [1.25.4](https://github.com/wearefrank/haalcentraal-connector/compare/v1.25.3...v1.25.4) (2026-12-24)
 
 ### 🐛 Bug Fixes
